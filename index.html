@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Tinu Math</title>
+    <style>
+        body {
+            text-align: center;
+            padding: 20px;
+        }
+
+        input,
+        button {
+            font-size: 1.2rem;
+            margin: 6px;
+            padding: 6px;
+        }
+
+        #result {
+            font-size: 1.6rem;
+            margin: 20px;
+        }
+
+        #steps {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Tinu Math</h2>
+
+    <input type="number" id="a" value="6">
+    <input type="number" id="b" value="4">
+
+    <br>
+
+    <button onclick="doMath('+')"> + </button>
+    <button onclick="doMath('-')"> - </button>
+    <button onclick="doMath('*')"> × </button>
+    <button onclick="doMath('/')"> ÷ </button>
+
+    <div id="result"></div>
+    <div id="steps"></div>
+
+    <script>
+        function doMath(op) {
+            let a = Number(document.getElementById("a").value);
+            let b = Number(document.getElementById("b").value);
+            let answer;
+
+            if (op === '+') answer = a + b;
+            if (op === '-') answer = a - b;
+            if (op === '*') answer = a * b;
+            if (op === '/') {
+                if (b === 0) answer = "no divide by 0";
+                else answer = a / b;
+            }
+
+            document.getElementById("result").innerHTML = answer;
+
+            document.getElementById("steps").innerHTML =
+                "a = " + a + "<br>" +
+                "b = " + b + "<br>" +
+                "a " + op + " b = " + answer;
+        }
+    </script>
+
+</body>
+
+</html>
